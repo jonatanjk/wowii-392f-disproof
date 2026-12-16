@@ -55,7 +55,7 @@ automation:
     - method: "agent"
       models: ["gpt-6.3-astra", "claude-opus-5-5"]
       framework: "Codex CLI driven by Claude Code"
-      tool_setup: "gpt-6.3-astra found the counterexample and wrote the Lean proof (read-only sandbox); Claude Code ran Lean 4.34.1 builds in a Docker container, fed compiler errors back, and checked the invariants independently in Python (networkx, exact ILP)."
+      tool_setup: "gpt-6.3-astra found the counterexample and wrote the Lean proof (read-only sandbox); Claude Code ran Lean builds (4.34.1, then 4.35.0-rc2) in a Docker container, fed compiler errors back, and checked the invariants independently in Python (networkx, exact ILP)."
       cost:
         wall_time: "approx. 1 hour"
         spend_usd: "subscription-based"
@@ -68,10 +68,16 @@ fidelity:
   divergences: "none known; the proposition under the negation is character-for-character the formal-conjectures statement body, and the three definitions are copied verbatim."
 
 review:
-  status: "self-assessed"
+  status: "agent-reviewed"
   reviewers:
-    - "none"
-  notes: "Invariants recomputed independently (exact ILP for gamma_2, networkx for matchings); a separate fresh AI session audited statement elaboration, kernel trust and fidelity to the source wording."
+    - "gpt-6.3-astra (automated; a separate, fresh Codex session that did not write the proof)"
+  notes: >-
+    Automated review: a fresh gpt-6.3-astra session, separate from the session that wrote
+    the proof, audited statement elaboration, kernel trust (axioms used) and fidelity of the
+    formal statement to the WOWII wording, and found no problems. Self-assessed by the
+    maintainer: the graph invariants were recomputed independently in Python (exact ILP for
+    gamma_2, networkx for matchings) and the build was checked locally and by the Palomar
+    preflight. No human mathematician has reviewed the proof.
 
 alignment:
   namespace: "WrittenOnTheWallII.GraphConjecture392f"
