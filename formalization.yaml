@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Counterexample to Written on the Wall II Conjecture 392f"
+  description: >-
+    A 40-vertex connected graph refuting Graffiti.pc conjecture 392f, which claims
+    gamma_2(G) <= mu(G) + mu(G[N(A_2)]) + |{v : |N(v) cap N(A)| = 1}| for connected
+    graphs on more than two vertices. For this graph gamma_2 = 22 while the right-hand
+    side is 18 + 0 + 3 = 21. The graph has minimum degree 1, the case left open by the
+    proved minimum-degree-at-least-two variant.
+  authors:
+    - "Jonatan Kawalek"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jonatan Kawalek"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C70"]
+
+sources:
+  - title: "Counterexample to WOWII Conjecture 392f, first presented by this formalization"
+    type: original-proof
+    relationship: other
+  - title: "Written on the Wall II, Conjectures of Graffiti.pc, Conjecture 392f"
+    authors:
+      - "Ermelinda DeLaViña"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "web post"
+    location: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    relationship: background
+    license: "unknown"
+  - title: "google-deepmind/formal-conjectures, FormalConjectures/WrittenOnTheWallII/GraphConjecture392f.lean"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture392f.lean"
+    type: "formalization"
+    relationship: background
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000003"
+    relationship: independent
+    note: "Proves the conjecture under minimum degree at least 2; this entry refutes the general statement with a minimum-degree-1 graph."
+
+status:
+  scope: >-
+    Proves the negation of the formal-conjectures statement of conjecture 392f, with the
+    universally quantified type at universe 0. Nothing weaker or changed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.3-astra", "claude-opus-5-5"]
+      framework: "Codex CLI driven by Claude Code"
+      tool_setup: "gpt-6.3-astra found the counterexample and wrote the Lean proof (read-only sandbox); Claude Code ran Lean 4.34.1 builds in a Docker container, fed compiler errors back, and checked the invariants independently in Python (networkx, exact ILP)."
+      cost:
+        wall_time: "approx. 1 hour"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Asked to settle open WOWII conjectures by proof or counterexample, then to write a Lean disproof whose proposition is byte-identical to the upstream statement; one compile-and-fix round."
+  spend_usd: "subscription-based"
+  notes: "AI found and formalised the counterexample; a human directed the work. Kernel-checked with no sorry and only standard axioms."
+
+fidelity:
+  divergences: "none known; the proposition under the negation is character-for-character the formal-conjectures statement body, and the three definitions are copied verbatim."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: "Invariants recomputed independently (exact ILP for gamma_2, networkx for matchings); a separate fresh AI session audited statement elaboration, kernel trust and fidelity to the source wording."
+
+alignment:
+  namespace: "WrittenOnTheWallII.GraphConjecture392f"
+  statements:
+    - source: "Written on the Wall II, Conjecture 392f"
+      lean: "WrittenOnTheWallII.GraphConjecture392f.conjecture392f"
+      module: "Challenge"
+      status: "proved"
+      note: "Negation of the conjecture as formalised in google-deepmind/formal-conjectures."
+
+acknowledgements: "Mathlib; google-deepmind/formal-conjectures for the formal statement and definitions."
